@@ -3,6 +3,10 @@
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const { test, expect, TODAY, day } = require('./fixtures');
 
+// In WebKit, requests from a page with a service worker skip page.route and
+// would reach the real Anthropic, so these tests run without the worker.
+test.use({ serviceWorkers: 'block' });
+
 const KEY = `sk-ant-${'x'.repeat(30)}`;
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
