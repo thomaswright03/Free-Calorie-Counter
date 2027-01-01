@@ -69,7 +69,7 @@ export async function buildSettings() {
   const damaged = await buildDamagedDataCard();
   return {
     title: 'Settings',
-    root: h('div', { class: 'screen-stack two-col' }, h('div', { class: 'screen-stack' }, appearance, buildEstimateSettings(title), buildGoalCard(), buildBackupSection(), whatsNew), h('div', { class: 'screen-stack' }, latest, statusCard, damaged, storageCard, buildEraseCard(), buildProblemLogCard(downloadBlob))),
+    root: h('div', { class: 'screen-stack two-col' }, h('div', { class: 'screen-stack' }, appearance, buildEstimateSettings(), buildGoalCard(), buildBackupSection(), whatsNew), h('div', { class: 'screen-stack' }, latest, statusCard, damaged, storageCard, buildEraseCard(), buildProblemLogCard(downloadBlob))),
   };
 }
 

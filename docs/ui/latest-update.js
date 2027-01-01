@@ -7,11 +7,9 @@
 export const LATEST_UPDATE = {
   date: '2027-01-01',
   summary:
-    'The privacy policy and terms now cover photo estimates, an optional extra that is off unless someone sets it up with their own Anthropic API key. If you don’t, nothing changes: everything stays on your device.',
+    'Setting up photo estimates, an optional extra that is off unless someone adds their own Anthropic API key, is easier to reach. Nothing else changes.',
   /** What you can see in the app, listed first. */
   frontend: [
-    'Privacy policy: a new section says what a photo estimate sends, to whom, and how to turn it off.',
-    'Where photo estimates are set up: each food is listed beside its calories, with a short explanation of the number, and a sauce is counted once however it’s served.',
-    'Terms of service: photo estimates are guesses made by AI, not for medical decisions.',
+    'Settings: the box for setting up photo estimates can be opened from the Settings button as well as the title.',
   ],
 };

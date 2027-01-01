@@ -50,6 +50,19 @@ const unlock = async (page, taps = 7) => {
   for (let i = 0; i < taps; i += 1) await title.tap();
 };
 
+test('tapping the Settings button at the top shows the key box, from any screen and at an unhurried pace', async ({ page, appURL }) => {
+  await page.goto(appURL);
+  const button = page.locator('.settings-link');
+  for (let i = 0; i < 6; i += 1) await button.tap();
+  await expect(page.locator('.settings-title')).toBeVisible();
+  await expect(page.locator('[data-estimate-settings]')).toHaveCount(0);
+  await page.waitForTimeout(2000);
+  await button.tap();
+  await expect(page.getByLabel('Anthropic API key')).toBeFocused();
+  await button.click();
+  await expect(page.locator('[data-estimate-settings]')).toHaveCount(1);
+});
+
 test('by default nothing shows it and nothing is sent', async ({ page, appURL }) => {
   const requests = await mockAnthropic(page);
   await page.goto(`${appURL}/#/log/lunch`);

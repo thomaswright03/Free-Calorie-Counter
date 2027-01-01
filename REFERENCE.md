@@ -310,8 +310,8 @@ set up: an estimate of a meal's calories from a photo, for food someone else
 cooked or a restaurant that doesn't post them. It's the only feature that
 sends anything off the device.
 
-- **Turning it on:** in Settings, tap the title "Settings" seven times
-  quickly. A **Photo estimates** card appears; paste an Anthropic API key
+- **Turning it on:** tap **Settings** at the top of the app seven times, or the
+  title "Settings" on its screen. A **Photo estimates** card appears; paste an Anthropic API key
   and tap **Check and save key**. The key is checked with a free request
   first (when offline it's saved unchecked, and the card says so). The card
   then stays in Settings until **Remove key…**.

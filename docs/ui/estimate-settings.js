@@ -1,7 +1,7 @@
 // Turning photo estimates on and off. Nothing in the app mentions them until
-// the title at the top of Settings is tapped several times, which shows the
-// card below; it then stays for as long as a key is saved. Hiding it only
-// keeps it out of the way: what it takes to use it is an Anthropic API key,
+// Settings, either the button at the top of the app or the title on its
+// screen, is tapped several times, which shows the card below; it then stays
+// for as long as a key is saved. Hiding it only keeps it out of the way: what it takes to use it is an Anthropic API key,
 // which is never part of the app and is kept only on the device it's
 // pasted into.
 
@@ -11,30 +11,23 @@ import { confirmDialog, createFieldStatus } from './feedback.js';
 import { RefusedError, checkEstimateKey, estimateKey, removeEstimateKey, saveEstimateKey } from './estimate-api.js';
 
 const TAPS = 7;
-const TAP_GAP_MS = 1500;
+const TAP_GAP_MS = 3000;
 
-/**
- * Calls `onUnlock` once `el` has been tapped TAPS times with no long gap.
- * @param {HTMLElement} el
- * @param {() => void} onUnlock
- */
-function onManyTaps(el, onUnlock) {
-  let taps = 0;
-  /** @type {ReturnType<typeof setTimeout> | undefined} */
-  let timer;
-  el.addEventListener('click', () => {
-    clearTimeout(timer);
-    taps += 1;
-    if (taps >= TAPS) {
-      taps = 0;
-      onUnlock();
-      return;
-    }
-    timer = setTimeout(() => {
-      taps = 0;
-    }, TAP_GAP_MS);
-  });
-}
+/** Shows the card on the Settings screen last built. @type {(() => void) | null} */
+let unlock = null;
+let taps = 0;
+let lastTap = 0;
+
+// Listening on the document counts every tap in a row, whichever of the two
+// it lands on, including the one that opens Settings.
+document.addEventListener('click', (e) => {
+  if (!(e.target instanceof Element) || !e.target.closest('.settings-link, .settings-title')) return;
+  taps = e.timeStamp - lastTap > TAP_GAP_MS ? 1 : taps + 1;
+  lastTap = e.timeStamp;
+  if (taps < TAPS || !unlock) return;
+  taps = 0;
+  unlock();
+});
 
 /**
  * The box to paste a key into. The key is checked with Anthropic before it's
@@ -118,12 +111,8 @@ function buildEstimateCard() {
   return { el, focus: form.focus };
 }
 
-/**
- * Settings' place for the card: empty, unless a key is saved or `title` is
- * tapped enough times.
- * @param {HTMLElement} title
- */
-export function buildEstimateSettings(title) {
+/** Settings' place for the card: empty, unless a key is saved or Settings is tapped enough times. */
+export function buildEstimateSettings() {
   const place = h('div', { class: 'estimate-place', hidden: true });
   const show = () => {
     if (!place.hidden) return null;
@@ -133,9 +122,9 @@ export function buildEstimateSettings(title) {
     return card;
   };
   if (estimateKey()) show();
-  onManyTaps(title, () => {
+  unlock = () => {
     const card = show();
     if (card) card.focus();
-  });
+  };
   return place;
 }
