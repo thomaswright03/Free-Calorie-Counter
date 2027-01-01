@@ -254,6 +254,7 @@ test.describe('the walkthrough with motion allowed', () => {
   test('each step glides in and acts out its tap; the next slide arrives from the right', async ({ page, appURL }) => {
     await videoWatched(page);
     await page.goto(appURL);
+    await expect(gate(page)).toBeVisible();
     expect(await animationsIn(page, '.walk-slide.is-active')).toEqual(expect.arrayContaining(['walk-pop', 'walk-float', 'walk-breathe']));
     await gate(page).getByRole('button', { name: 'Show me how' }).click();
     await gate(page).getByRole('button', { name: 'Next' }).click();
