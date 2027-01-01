@@ -110,7 +110,7 @@ function estimateResult(estimate) {
         h(
           'li',
           { class: 'food-row' },
-          h('span', { class: 'food-name' }, f.name || `Food ${i + 1}`, f.portion ? h('span', { class: 'estimate-portion', text: f.portion }) : null),
+          h('span', { class: 'food-name' }, f.name || `Food ${i + 1}`, f.portion ? h('span', { class: 'estimate-portion', text: f.portion }) : null, f.why ? h('span', { class: 'estimate-why', text: f.why }) : null),
           h('span', { class: 'food-cal', text: core.formatCalories(f.calories) })
         )
       )

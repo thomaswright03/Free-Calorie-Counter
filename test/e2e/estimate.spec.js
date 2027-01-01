@@ -8,8 +8,8 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
 const MEAL = {
   foods: [
-    { name: 'Chicken curry', portion: 'about 1.5 cups', calories: 450 },
-    { name: 'White rice', portion: 'about 1 cup', calories: 200 },
+    { name: 'Chicken curry', portion: 'about 1.5 cups', why: 'Covers half the plate in a creamy sauce.', calories: 450 },
+    { name: 'White rice', portion: 'about 1 cup', why: 'Plain rice is about 200 calories a cup.', calories: 200 },
   ],
   total_low: 500,
   total_high: 850,
@@ -121,6 +121,11 @@ test('a photo and details become an estimate, after a first-time notice, that lo
 
   await expect(page.getByRole('heading', { name: 'Estimate: about 650 cal' })).toBeVisible();
   await expect(page.locator('[data-estimate-range]')).toHaveText('Likely between 500 and 850 cal. This is an AI’s guess, not a measured number.');
+  // Each food is beside its own calories, with why it counted that many.
+  const rows = page.getByRole('list', { name: 'Estimated foods' }).getByRole('listitem');
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0)).toContainText(/Chicken curry.*Covers half the plate in a creamy sauce\..*450 cal/);
+  await expect(rows.nth(1)).toContainText(/White rice.*Plain rice is about 200 calories a cup\..*200 cal/);
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'best-practice']).analyze();
   expect(axe.violations.map((v) => v.id)).toEqual([]);
 

@@ -7,7 +7,7 @@ const core = require('../../docs/core.js');
 const root = path.join(__dirname, '..', '..');
 const KEY = `sk-ant-${'x'.repeat(30)}`;
 const answer = (data, more) => ({ stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: JSON.stringify(data) }], ...more });
-const MEAL = { foods: [{ name: 'Rice', portion: 'about 1 cup', calories: 200 }, { name: 'Curry', portion: 'about 1.5 cups', calories: 450 }], total_low: 500, total_high: 850, note: 'Depends on the oil.' };
+const MEAL = { foods: [{ name: 'Rice', portion: 'about 1 cup', why: 'A cup of plain rice.', calories: 200 }, { name: 'Curry', portion: 'about 1.5 cups', calories: 450 }], total_low: 500, total_high: 850, note: 'Depends on the oil.' };
 
 test('a pasted key loses its stray spaces, and anything else is refused', () => {
   assert.deepEqual(core.validateEstimateKey(` ${KEY}\n`), { ok: true, key: KEY });
@@ -33,7 +33,8 @@ test('an answer becomes foods, their sum and a range that includes it', () => {
   const e = core.readEstimate(answer(MEAL));
   assert.equal(e.total, 650);
   assert.deepEqual([e.low, e.high], [500, 850]);
-  assert.equal(e.foods[0].portion, 'about 1 cup');
+  assert.deepEqual(e.foods[0], { name: 'Rice', portion: 'about 1 cup', why: 'A cup of plain rice.', calories: 200 });
+  assert.equal(e.foods[1].why, '', 'a food without an explanation still counts');
   const off = core.readEstimate(answer({ ...MEAL, total_low: 700, total_high: 600 }));
   assert.deepEqual([off.low, off.high], [650, 650]);
   const long = core.readEstimate(answer({ ...MEAL, foods: [{ name: 'n'.repeat(200), portion: '', calories: 10 }] }));

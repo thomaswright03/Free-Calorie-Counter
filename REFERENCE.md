@@ -320,8 +320,9 @@ sends anything off the device.
   and notes on portions (typed foods alone work too). Before the first
   estimate a notice says what is sent and asks for agreement
   (`fcc:estimateAgreed`).
-- **The result** is a list of foods with assumed portions, their sum, a
-  likely range and what it depends on, labelled as an AI's guess. **Add
+- **The result** lists each food on the plate separately, beside its
+  calories, with the portion assumed and a sentence or two on why it counted
+  that many; then their sum, a likely range and what it depends on, labelled as an AI's guess. **Add
   foods to Lunch** logs them food by food; **Log 650 as the total** logs the
   sum. Both have **Undo**.
 - **What is sent:** the photo, redrawn as a JPEG of at most 1,568 pixels

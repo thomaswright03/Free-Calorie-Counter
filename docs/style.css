@@ -917,6 +917,10 @@ input.visually-hidden:focus-visible + .file-btn { outline: 3px solid var(--focus
 .estimate-photo { width: 96px; height: 96px; object-fit: cover; border-radius: var(--r-md); background: var(--card-2); }
 .estimate-result { margin-top: var(--s4); }
 .estimate-portion { display: block; font-size: var(--fs-sm); color: var(--muted); }
+.estimate-result .food-row { align-items: flex-start; padding-block: var(--s3); }
+.estimate-result .food-name { font-weight: 650; }
+.estimate-portion, .estimate-why { font-weight: 400; }
+.estimate-why { display: block; margin-top: 2px; font-size: var(--fs-sm); line-height: 1.4; }
 .estimate-actions { display: grid; gap: var(--s2); }
 /* Tapping the title quickly must not zoom the page (ui/estimate-settings.js). */
 .settings-title { touch-action: manipulation; }

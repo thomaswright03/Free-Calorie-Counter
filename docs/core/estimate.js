@@ -17,18 +17,20 @@ const ESTIMATE_FOODS_MAX = 20;
 /**
  * What the person adds to the photo; every field may be empty.
  * @typedef {{ restaurant: string, foods: string, notes: string }} EstimateDetails
- * @typedef {{ name: string, portion: string, calories: number }} EstimatedFood
+ * @typedef {{ name: string, portion: string, why: string, calories: number }} EstimatedFood
  * @typedef {{ foods: EstimatedFood[], total: number, low: number, high: number, note: string }} Estimate
  */
 
 const SYSTEM = [
   'You estimate the calories in a meal for a personal food log, from a photo, a description, or both.',
-  'List each distinct food or drink with a short name, the portion you assumed in everyday US terms (such as "about 1 cup"), and its calories for that portion as a whole number.',
-  'Count what usually goes unseen in cooked or restaurant food, such as oil, butter, dressing and sauce, inside the food it belongs to.',
+  'Identify every food and drink on the plate separately: the chicken, the rice and the sauce poured over them are three entries, not one. Keep a dish whole only when its parts are mixed together, such as a curry, a soup or a sandwich.',
+  'For each one give a short name, the portion you assumed in everyday US terms (such as "about 1 cup"), why, and its calories for that portion as a whole number.',
+  'In why, explain in one or two short, plain sentences what you saw or were told that identifies the food and its size, and how that leads to its calories, such as "Fills about a third of the plate, roughly a cup. Plain cooked rice is about 200 calories a cup." Say so when you are guessing. The numbers in it must agree with the calories you give.',
+  'Count what usually goes unseen in cooked or restaurant food, such as oil, butter, dressing and sauce, inside the food it belongs to, unless you list it as its own entry. Never count anything twice.',
   'The person knows things the photo cannot show: where their details and the photo disagree, follow their details.',
   'A named restaurant tells you its usual recipes and portion sizes.',
   'total_low and total_high are the realistic range for the whole meal. Make the range as wide as your real uncertainty.',
-  'In note, say in one or two plain sentences what the estimate depends on most. Write only about the food: no comments on whether it is healthy, on the amount eaten, or on the person.',
+  'In note, say in one or two plain sentences what the whole estimate depends on most. Write only about the food: no comments on whether it is healthy, on the amount eaten, or on the person.',
   `List at most ${ESTIMATE_FOODS_MAX} foods. If there is no food or drink to estimate, return an empty foods list, zeros for the range, and say why in note.`,
 ].join('\n');
 
@@ -41,8 +43,8 @@ const SCHEMA = {
       type: 'array',
       items: {
         type: 'object',
-        properties: { name: TEXT, portion: TEXT, calories: WHOLE },
-        required: ['name', 'portion', 'calories'],
+        properties: { name: TEXT, portion: TEXT, why: TEXT, calories: WHOLE },
+        required: ['name', 'portion', 'why', 'calories'],
         additionalProperties: false,
       },
     },
@@ -131,7 +133,7 @@ function readEstimate(message) {
   if (data.foods.length === 0) throw new AppError(`No food found to estimate. ${note || 'Try a clearer photo, or type the foods.'}`);
   const foods = data.foods.slice(0, ESTIMATE_FOODS_MAX).map((/** @type {any} */ f) => {
     if (!f || !isCalories(f.calories)) throw new AppError(UNREADABLE);
-    return { name: shortText(f.name, FOOD_NAME_MAX), portion: shortText(f.portion, 80), calories: Math.round(f.calories) };
+    return { name: shortText(f.name, FOOD_NAME_MAX), portion: shortText(f.portion, 80), why: shortText(f.why, 300), calories: Math.round(f.calories) };
   });
   const total = sumFoods(foods);
   if (!isCalories(total)) throw new AppError(UNREADABLE);
