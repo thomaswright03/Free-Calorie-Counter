@@ -55,6 +55,11 @@ IndexedDB on the user's device. No account, server, ads or analytics.
 - Header logo and tab icons (`docs/index.html`), glass cards over a fixed drifting background (`.ambient`), the goal ring round Today's total (`today-meals.js` goalRing; `.goal-meter` is now the ring's arc), per-meal gradient icons (CSS masks keyed on `data-meal`), area glow under chart lines (`chart-draw.js`).
 - Motion: never-ending loops are named `ambient-*` (background) or `walk-*` (walkthrough); motion.spec.js ignores `ambient-*` when waiting for a screen to settle.
 
+## Photo estimates (2027-01-01)
+- Hidden, off by default: Settings title tapped 7 times shows a card for an Anthropic API key; with a key saved, Log Meal has "Estimate from a photo". Details in REFERENCE.md *Photo estimates*, risks in SECURITY.md.
+- `docs/privacy.html` and `docs/terms.html` changed for it (effective 1 January 2027); the changed wording has not been through the lawyer.
+- Tests: test/unit/estimate.test.js, test/e2e/estimate.spec.js (Anthropic is mocked; no real call has been made from the app).
+
 ## Decisions
 - Goal is a per-device pref (`fcc:dailyGoal`), not part of the entries blob.
 - Units stay US-only (lbs); kg support not built.

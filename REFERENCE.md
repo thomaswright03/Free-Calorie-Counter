@@ -8,6 +8,7 @@ run, test and release it.
 - [How the numbers work](#how-the-numbers-work)
 - [Loading and offline](#loading-and-offline)
 - [Where your data lives, and backups](#where-your-data-lives-and-backups)
+- [Photo estimates](#photo-estimates)
 - [Development details](#development-details)
 
 ## Screens
@@ -301,6 +302,40 @@ phone short of memory would). The finished backup file itself is held by
 the browser until it is saved. Import checks the whole file first, then
 adds the days and the photos; if it is interrupted part-way, importing the
 same file again adds only the photos that are still missing.
+
+## Photo estimates
+
+An optional extra, off by default and not mentioned on any screen until it's
+set up: an estimate of a meal's calories from a photo, for food someone else
+cooked or a restaurant that doesn't post them. It's the only feature that
+sends anything off the device.
+
+- **Turning it on:** in Settings, tap the title "Settings" seven times
+  quickly. A **Photo estimates** card appears; paste an Anthropic API key
+  and tap **Check and save key**. The key is checked with a free request
+  first (when offline it's saved unchecked, and the card says so). The card
+  then stays in Settings until **Remove key…**.
+- **Using it:** Log Meal gains **Estimate from a photo** under the meal
+  buttons: a photo, and optionally the restaurant, the foods on the plate
+  and notes on portions (typed foods alone work too). Before the first
+  estimate a notice says what is sent and asks for agreement
+  (`fcc:estimateAgreed`).
+- **The result** is a list of foods with assumed portions, their sum, a
+  likely range and what it depends on, labelled as an AI's guess. **Add
+  foods to Lunch** logs them food by food; **Log 650 as the total** logs the
+  sum. Both have **Undo**.
+- **What is sent:** the photo, redrawn as a JPEG of at most 1,568 pixels
+  (which drops its location and other metadata), and the typed details, to
+  `https://api.anthropic.com/v1/messages`. Nothing logged is sent, the photo
+  isn't stored, and the service worker never touches these requests.
+- **The key** is in `localStorage` (`fcc:estimateKey`), not in backups, and
+  is removed by **Delete all my data**. See SECURITY.md.
+- **Code:** `docs/core/estimate.js` (model, prompt, request, reading the
+  answer, error messages), `docs/ui/estimate-api.js`,
+  `docs/ui/estimate-settings.js`, `docs/ui/estimate-panel.js`. It calls the
+  API with `fetch` rather than Anthropic's SDK, which every visitor would
+  have to download for a feature almost none of them has. Tests use made-up
+  answers and never call Anthropic.
 
 ## Status page (`#/admin`)
 

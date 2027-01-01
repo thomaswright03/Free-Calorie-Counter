@@ -333,6 +333,7 @@ export async function buildLog(ctx) {
   const root = h('section', { class: 'card' }, h('h2', { class: 'card-title', text: 'Log Meal' }), h('p', { class: 'card-sub', text: `For ${forDay}. ${HOW_IT_SAVES}` }));
   const backBtn = backButton(state, ctx.route.date);
   root.append(picker.el, boxes.toggle.el, boxes.totalField, foods.el, runningTotal, h('div', { class: 'log-actions' }, backBtn, doneBtn));
+  if (boxes.estimate) picker.el.after(boxes.estimate.el);
   return {
     title: date === now ? 'Log Meal' : `Log Meal, ${core.formatDate(date, now)}`,
     root,

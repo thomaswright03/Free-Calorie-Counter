@@ -49,7 +49,8 @@ The full rules: [How the numbers work](REFERENCE.md#how-the-numbers-work).
 ## Your data and backups
 
 - Days are kept in the browser's `localStorage` and photos in IndexedDB,
-  on the phone only. Nothing is sent anywhere.
+  on the phone only. Nothing is sent anywhere, unless the optional
+  [photo estimates](REFERENCE.md#photo-estimates) are set up.
 - **Settings → Export Backup** saves one `.json` file with every day and
   photo; **Import Backup** restores it (and can be undone). Today reminds
   you when no backup has been saved for a week.

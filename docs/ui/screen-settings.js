@@ -11,6 +11,8 @@ import { inAppleBrowserTab, runningInstalled, installSteps } from './install-not
 import { showWhatsNew } from './whats-new.js';
 import { LATEST_UPDATE } from './latest-update.js';
 import { getGoal, setGoal, takeGoalFocus } from './goal.js';
+import { buildEstimateSettings } from './estimate-settings.js';
+import { estimateKey } from './estimate-api.js';
 
 /** @type {import('./render.js').ScreenBuilder} */
 export async function buildSettings() {
@@ -37,10 +39,11 @@ export async function buildSettings() {
       return [radio, h('label', { for: radio.id, class: 'segment', text: o.label })];
     })
   );
+  const title = h('h2', { class: 'card-title settings-title', text: 'Settings' });
   const appearance = h(
     'section',
     { class: 'card' },
-    h('h2', { class: 'card-title', text: 'Settings' }),
+    title,
     h('h3', { class: 'section-title', text: 'Appearance' }),
     h('p', { class: 'card-sub', text: 'Dark is the default. System follows your device’s light or dark setting.' }),
     themeGroup
@@ -66,7 +69,7 @@ export async function buildSettings() {
   const damaged = await buildDamagedDataCard();
   return {
     title: 'Settings',
-    root: h('div', { class: 'screen-stack two-col' }, h('div', { class: 'screen-stack' }, appearance, buildGoalCard(), buildBackupSection(), whatsNew), h('div', { class: 'screen-stack' }, latest, statusCard, damaged, storageCard, buildEraseCard(), buildProblemLogCard(downloadBlob))),
+    root: h('div', { class: 'screen-stack two-col' }, h('div', { class: 'screen-stack' }, appearance, buildEstimateSettings(title), buildGoalCard(), buildBackupSection(), whatsNew), h('div', { class: 'screen-stack' }, latest, statusCard, damaged, storageCard, buildEraseCard(), buildProblemLogCard(downloadBlob))),
   };
 }
 
@@ -125,7 +128,12 @@ async function buildYourDataCard() {
     { class: 'card', 'data-your-data': '' },
     h('h3', { class: 'section-title', text: 'Free and private' }),
     h('p', { class: 'card-sub', text: 'Free Calorie Counter is completely free, with no account, no ads and no subscription.' }),
-    h('p', { class: 'card-sub', text: 'Your calories, weight and photos are saved only in this browser on this device. Free Calorie Counter has no server, so nothing is ever uploaded.' }),
+    h('p', {
+      class: 'card-sub',
+      text: estimateKey()
+        ? 'Your calories, weight and progress photos are saved only in this browser on this device. Free Calorie Counter has no server. Only photo estimates send anything: the meal photo and details you choose to send go to Anthropic.'
+        : 'Your calories, weight and photos are saved only in this browser on this device. Free Calorie Counter has no server, so nothing is ever uploaded.',
+    }),
     h('p', { class: 'card-sub', 'data-legal-links': '' }, h('a', { class: 'btn-text', href: 'privacy.html', text: 'Privacy policy' }), ' · ', h('a', { class: 'btn-text', href: 'terms.html', text: 'Terms of service' }))
   );
   storageCard.append(

@@ -80,6 +80,22 @@ export async function preparePhoto(file, maxDim) {
   throw new core.InputError("That file isn't a photo we can show.");
 }
 
+/**
+ * A picked photo redrawn as a JPEG to send for an estimate. Redrawing leaves
+ * out everything but the picture itself, such as where it was taken, so a
+ * photo that can't be redrawn is refused rather than sent as it is.
+ * @param {Blob} file
+ * @param {number} maxDim
+ * @returns {Promise<Blob>}
+ */
+export async function redrawPhoto(file, maxDim) {
+  const decoded = await decodeImage(file);
+  const blob = decoded && (await scaleToJpeg(decoded.img, maxDim, 0.85));
+  if (decoded) decoded.release();
+  if (!blob) throw new core.InputError("That file isn't a photo this browser can open. Try another one.");
+  return blob;
+}
+
 // What the Photos grid shows for a photo this browser can't draw.
 export const CANT_PREVIEW = "Can't preview in this browser";
 
