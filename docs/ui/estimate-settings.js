@@ -1,7 +1,7 @@
 // Turning photo estimates on and off. Nothing in the app mentions them until
-// the title at the top of Settings is tapped several times, which shows the
-// card below; it then stays for as long as a key is saved. Hiding it only
-// keeps it out of the way: what it takes to use it is an Anthropic API key,
+// Settings, either the button at the top of the app or the title on its
+// screen, is tapped several times, which shows the card below; it then stays
+// for as long as a key is saved. Hiding it only keeps it out of the way: what it takes to use it is an Anthropic API key,
 // which is never part of the app and is kept only on the device it's
 // pasted into.
 
@@ -11,30 +11,28 @@ import { confirmDialog, createFieldStatus } from './feedback.js';
 import { RefusedError, checkEstimateKey, estimateKey, removeEstimateKey, saveEstimateKey } from './estimate-api.js';
 
 const TAPS = 7;
-const TAP_GAP_MS = 1500;
+const TAP_GAP_MS = 3000;
+
+/** Shows the card on the Settings screen last built. @type {(() => void) | null} */
+let unlock = null;
+let taps = 0;
+let lastTap = 0;
 
 /**
- * Calls `onUnlock` once `el` has been tapped TAPS times with no long gap.
- * @param {HTMLElement} el
- * @param {() => void} onUnlock
+ * Counts a tap on either one, including the one that opens Settings. Each
+ * has its own listener: iPhones don't send taps on plain text, which the
+ * title is, to a listener on the whole page.
+ * @param {MouseEvent} e
  */
-function onManyTaps(el, onUnlock) {
-  let taps = 0;
-  /** @type {ReturnType<typeof setTimeout> | undefined} */
-  let timer;
-  el.addEventListener('click', () => {
-    clearTimeout(timer);
-    taps += 1;
-    if (taps >= TAPS) {
-      taps = 0;
-      onUnlock();
-      return;
-    }
-    timer = setTimeout(() => {
-      taps = 0;
-    }, TAP_GAP_MS);
-  });
+function countTap(e) {
+  taps = e.timeStamp - lastTap > TAP_GAP_MS ? 1 : taps + 1;
+  lastTap = e.timeStamp;
+  if (taps < TAPS || !unlock) return;
+  taps = 0;
+  unlock();
 }
+
+document.querySelector('.settings-link')?.addEventListener('click', (e) => countTap(/** @type {MouseEvent} */ (e)));
 
 /**
  * The box to paste a key into. The key is checked with Anthropic before it's
@@ -119,7 +117,7 @@ function buildEstimateCard() {
 }
 
 /**
- * Settings' place for the card: empty, unless a key is saved or `title` is
+ * Settings' place for the card: empty, unless a key is saved or Settings is
  * tapped enough times.
  * @param {HTMLElement} title
  */
@@ -133,9 +131,10 @@ export function buildEstimateSettings(title) {
     return card;
   };
   if (estimateKey()) show();
-  onManyTaps(title, () => {
+  title.addEventListener('click', countTap);
+  unlock = () => {
     const card = show();
     if (card) card.focus();
-  });
+  };
   return place;
 }

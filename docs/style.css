@@ -923,6 +923,7 @@ input.visually-hidden:focus-visible + .file-btn { outline: 3px solid var(--focus
 .estimate-why { display: block; margin-top: 2px; font-size: var(--fs-sm); line-height: 1.4; }
 .estimate-actions { display: grid; gap: var(--s2); }
 /* Tapping the title quickly must not zoom the page (ui/estimate-settings.js). */
+.settings-link,
 .settings-title { touch-action: manipulation; }
 
 /* Today: a meal logged food by food names its foods under its total. */
