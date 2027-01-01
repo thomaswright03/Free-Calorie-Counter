@@ -5,14 +5,13 @@
 // than the newest commit that touched docs/, or the list grows past 6.
 
 export const LATEST_UPDATE = {
-  date: '2026-10-24',
+  date: '2027-01-01',
   summary:
-    'For someone new, our one-minute mission video now opens full screen by itself in the Home Screen walkthrough and plays with sound; Next appears when it ends.',
+    'The privacy policy and terms now cover photo estimates, an optional extra that is off unless someone sets it up with their own Anthropic API key. If you don’t, nothing changes: everything stays on your device.',
   /** What you can see in the app, listed first. */
   frontend: [
-    'Walkthrough: tapping “Show me how” opens the mission video full screen, with sound and captions, and Next appears once it ends. On iPhone it plays in iPhone’s own full-screen player.',
-    'Walkthrough: the “Our mission” step’s Next waits for the video. Once watched, the video doesn’t open by itself again, and its picture plays it again (Close or Escape puts it away).',
-    'If the video can’t load (offline, say), the walkthrough says so and goes on without it.',
-    'On a phone set to reduce motion the video waits for its play button instead of starting on its own.',
+    'Privacy policy: a new section says what a photo estimate sends, to whom, and how to turn it off.',
+    'Where photo estimates are set up: each food is listed beside its calories, with a short explanation of the number, and a sauce is counted once however it’s served.',
+    'Terms of service: photo estimates are guesses made by AI, not for medical decisions.',
   ],
 };

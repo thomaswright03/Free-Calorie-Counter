@@ -4,6 +4,7 @@
 import { core, h, uid, MEAL_STEPS, mealLabel, prefs } from './dom.js';
 import { createFieldStatus } from './feedback.js';
 import { foodsPanel } from './log-foods.js';
+import { estimatePanel } from './estimate-panel.js';
 
 /** @typedef {import('./screen-log.js').LogState} LogState @typedef {import('./screen-log.js').LogMode} LogMode */
 
@@ -116,6 +117,7 @@ export function mealBoxes(state, picker, runningTotal, onMode) {
     picker.refresh(state);
     toggle.refresh(state);
     foods.refresh();
+    if (estimate) estimate.refresh();
     const count = core.mealFoods(state.entry, state.activeKey).length;
     totalHint.textContent = count ? `${mealLabel(state.activeKey)} has ${count === 1 ? '1 food' : `${count} foods`} added. Typing a total here replaces them.` : '';
     totalField.hidden = state.mode !== 'total';
@@ -126,7 +128,12 @@ export function mealBoxes(state, picker, runningTotal, onMode) {
     loadInput();
     refresh();
   });
+  const estimate = estimatePanel(state, () => {
+    status.set(null);
+    loadInput();
+    refresh();
+  });
   /** @param {FocusOptions} [options] */
   const focusBox = (options) => (state.mode === 'foods' ? foods.focus(options) : input.focus(options));
-  return { input, status, toggle, totalField, foods, loadInput, refresh, focusBox };
+  return { input, status, toggle, totalField, foods, estimate, loadInput, refresh, focusBox };
 }

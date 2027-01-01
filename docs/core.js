@@ -13,6 +13,7 @@
 //   core/backup-format.js  the backup file, and backup reminders
 //   core/charts.js         chart periods, averages and axes
 //   core/photos.js         image types and base64
+//   core/estimate.js       photo estimates: what is sent, and reading the answer
 //   core/problems.js       the problem log kept on the device
 
 /**
@@ -35,6 +36,7 @@ const backup = require('./core/backup-format.js');
 const charts = require('./core/charts.js');
 const goal = require('./core/goal.js');
 const photos = require('./core/photos.js');
+const estimate = require('./core/estimate.js');
 const problems = require('./core/problems.js');
 
 // Frozen: nothing may replace these rules at run time, and it lets the
@@ -120,6 +122,14 @@ module.exports = Object.freeze({
   dateAxisLabels: charts.dateAxisLabels,
   sniffImageType: photos.sniffImageType,
   blobToBase64: photos.blobToBase64,
+  ESTIMATE_API: estimate.ESTIMATE_API,
+  ESTIMATE_MODEL: estimate.ESTIMATE_MODEL,
+  ESTIMATE_NOTE_MAX: estimate.ESTIMATE_NOTE_MAX,
+  validateEstimateKey: estimate.validateEstimateKey,
+  estimateHeaders: estimate.estimateHeaders,
+  estimateRequest: estimate.estimateRequest,
+  readEstimate: estimate.readEstimate,
+  estimateFailure: estimate.estimateFailure,
   PROBLEM_LOG_LIMIT: problems.PROBLEM_LOG_LIMIT,
   problemEvent: problems.problemEvent,
   addProblem: problems.addProblem,

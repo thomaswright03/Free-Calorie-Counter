@@ -455,6 +455,7 @@ label {
 }
 
 input[type='text'],
+input[type='password'],
 input[type='date'] {
   width: 100%;
   min-height: 52px;
@@ -907,6 +908,22 @@ input.visually-hidden:focus-visible + .file-btn { outline: 3px solid var(--focus
 .food-add .field-row { grid-template-columns: 3fr 2fr; margin-bottom: 0; }
 .food-add .field-status { margin-bottom: var(--s2); }
 .food-add-btn { width: 100%; margin-top: var(--s2); }
+
+/* Photo estimates (ui/estimate-panel.js), only there once a key is saved. */
+.estimate-panel { margin-bottom: var(--s4); }
+.estimate-open, .estimate-body > .btn, .estimate-body .file-btn { width: 100%; }
+.estimate-body { margin-top: var(--s3); padding: var(--s3); border: 1px solid var(--border); border-radius: var(--r-md); }
+.estimate-preview { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s2); }
+.estimate-photo { width: 96px; height: 96px; object-fit: cover; border-radius: var(--r-md); background: var(--card-2); }
+.estimate-result { margin-top: var(--s4); }
+.estimate-portion { display: block; font-size: var(--fs-sm); color: var(--muted); }
+.estimate-result .food-row { align-items: flex-start; padding-block: var(--s3); }
+.estimate-result .food-name { font-weight: 650; }
+.estimate-portion, .estimate-why { font-weight: 400; }
+.estimate-why { display: block; margin-top: 2px; font-size: var(--fs-sm); line-height: 1.4; }
+.estimate-actions { display: grid; gap: var(--s2); }
+/* Tapping the title quickly must not zoom the page (ui/estimate-settings.js). */
+.settings-title { touch-action: manipulation; }
 
 /* Today: a meal logged food by food names its foods under its total. */
 .meal-foods {
