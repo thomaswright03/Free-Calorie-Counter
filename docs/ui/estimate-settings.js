@@ -18,16 +18,21 @@ let unlock = null;
 let taps = 0;
 let lastTap = 0;
 
-// Listening on the document counts every tap in a row, whichever of the two
-// it lands on, including the one that opens Settings.
-document.addEventListener('click', (e) => {
-  if (!(e.target instanceof Element) || !e.target.closest('.settings-link, .settings-title')) return;
+/**
+ * Counts a tap on either one, including the one that opens Settings. Each
+ * has its own listener: iPhones don't send taps on plain text, which the
+ * title is, to a listener on the whole page.
+ * @param {MouseEvent} e
+ */
+function countTap(e) {
   taps = e.timeStamp - lastTap > TAP_GAP_MS ? 1 : taps + 1;
   lastTap = e.timeStamp;
   if (taps < TAPS || !unlock) return;
   taps = 0;
   unlock();
-});
+}
+
+document.querySelector('.settings-link')?.addEventListener('click', (e) => countTap(/** @type {MouseEvent} */ (e)));
 
 /**
  * The box to paste a key into. The key is checked with Anthropic before it's
@@ -111,8 +116,12 @@ function buildEstimateCard() {
   return { el, focus: form.focus };
 }
 
-/** Settings' place for the card: empty, unless a key is saved or Settings is tapped enough times. */
-export function buildEstimateSettings() {
+/**
+ * Settings' place for the card: empty, unless a key is saved or Settings is
+ * tapped enough times.
+ * @param {HTMLElement} title
+ */
+export function buildEstimateSettings(title) {
   const place = h('div', { class: 'estimate-place', hidden: true });
   const show = () => {
     if (!place.hidden) return null;
@@ -122,6 +131,7 @@ export function buildEstimateSettings() {
     return card;
   };
   if (estimateKey()) show();
+  title.addEventListener('click', countTap);
   unlock = () => {
     const card = show();
     if (card) card.focus();

@@ -10,6 +10,6 @@ export const LATEST_UPDATE = {
     'Setting up photo estimates, an optional extra that is off unless someone adds their own Anthropic API key, is easier to reach. Nothing else changes.',
   /** What you can see in the app, listed first. */
   frontend: [
-    'Settings: the box for setting up photo estimates can be opened from the Settings button as well as the title.',
+    'Settings: the box for setting up photo estimates can be opened from the Settings button as well as from the title.',
   ],
 };
