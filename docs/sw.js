@@ -15,7 +15,7 @@
 // which pre-caches the whole new set together, so a phone that goes offline
 // right after an update still has matching files. A test checks every
 // listed file exists.
-const CACHE_NAME = 'fcc-96cddb5e8a54';
+const CACHE_NAME = 'fcc-3dc8906de764';
 
 const APP_SHELL = [
   './',

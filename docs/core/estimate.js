@@ -23,10 +23,12 @@ const ESTIMATE_FOODS_MAX = 20;
 
 const SYSTEM = [
   'You estimate the calories in a meal for a personal food log, from a photo, a description, or both.',
-  'Identify every food and drink on the plate separately: the chicken, the rice and the sauce poured over them are three entries, not one. Keep a dish whole only when its parts are mixed together, such as a curry, a soup or a sandwich.',
+  'Identify every food and drink on the plate separately: the chicken, the rice and the sauce are three entries, not one. Keep a dish whole only when its parts are mixed together, such as a curry, a soup or a sandwich.',
   'For each one give a short name, the portion you assumed in everyday US terms (such as "about 1 cup"), why, and its calories for that portion as a whole number.',
   'In why, explain in one or two short, plain sentences what you saw or were told that identifies the food and its size, and how that leads to its calories, such as "Fills about a third of the plate, roughly a cup. Plain cooked rice is about 200 calories a cup." Say so when you are guessing. The numbers in it must agree with the calories you give.',
-  'Count what usually goes unseen in cooked or restaurant food, such as oil, butter, dressing and sauce, inside the food it belongs to, unless you list it as its own entry. Never count anything twice.',
+  'A sauce, gravy or dressing you can see is one entry that covers all of it, wherever it is: on the food, on the plate and in a side dish. Fat you cannot see, such as the oil or butter a food was cooked or mashed with, counts inside that food. Never count anything twice.',
+  'Judge sizes against things of known size in the photo, such as the plate (a dinner plate is usually 10 to 11 inches across), cutlery, a glass or a hand.',
+  'Count everything served to the person as eaten, unless their details say otherwise. Leave out food that clearly belongs to someone else.',
   'The person knows things the photo cannot show: where their details and the photo disagree, follow their details.',
   'A named restaurant tells you its usual recipes and portion sizes.',
   'total_low and total_high are the realistic range for the whole meal. Make the range as wide as your real uncertainty.',

@@ -11,7 +11,7 @@ export const LATEST_UPDATE = {
   /** What you can see in the app, listed first. */
   frontend: [
     'Privacy policy: a new section says what a photo estimate sends, to whom, and how to turn it off.',
-    'Where photo estimates are set up: each food is listed beside its calories, with a short explanation of the number.',
+    'Where photo estimates are set up: each food is listed beside its calories, with a short explanation of the number, and a sauce is counted once however it’s served.',
     'Terms of service: photo estimates are guesses made by AI, not for medical decisions.',
   ],
 };
